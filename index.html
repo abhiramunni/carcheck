@@ -541,3 +541,51 @@ function resetCar(){
   document.getElementById('inYear').value = state.car.year;
   document.getElementById('inKm').value = state.car.km;
   document.getElementById('inAsk').value = state.car.ask;
+  save(); renderPrice(); renderTotal(); renderCarName(); toast('Sample car restored.');
+}
+function renderCarName(){
+  document.getElementById('carName').textContent = state.car.name + (state.car.fuel ? ' · ' + state.car.fuel : '');
+  document.getElementById('stCar').textContent = state.car.name.split(' ').slice(0,2).join(' ') + ' ' + state.car.year;
+}
+function renderPrice(){
+  var f = fairCalc(), c = state.car;
+  document.getElementById('fairVal').textContent = inr(f.fair);
+  var pill = document.getElementById('pricePill');
+  var note;
+  if(c.ask <= f.high && c.ask >= f.low){ pill.textContent = 'Fair price'; pill.className = 'pill good';
+    note = 'Fair band ' + inr(f.low) + ' – ' + inr(f.high) + ' · asking ' + inr(c.ask) + ' sits inside the band. Negotiate toward ' + inr(f.fair) + '.'; }
+  else if(c.ask < f.low){ pill.textContent = 'Below the band — check why'; pill.className = 'pill warn';
+    note = 'Fair band ' + inr(f.low) + ' – ' + inr(f.high) + ' · asking ' + inr(c.ask) + ' is ' + inr(f.low - c.ask) + ' below the band. Cheap can mean trouble — inspect twice.'; }
+  else { pill.textContent = 'Overpriced'; pill.className = 'pill warn';
+    note = 'Fair band ' + inr(f.low) + ' – ' + inr(f.high) + ' · asking ' + inr(c.ask) + ' is ' + inr(c.ask - f.high) + ' above the top of the band.'; }
+  document.getElementById('fairNote').textContent = note;
+  var span = Math.max(f.high * 1.15, c.ask * 1.05);
+  var pct = Math.min(100, Math.max(2, (c.ask / span) * 100));
+  document.getElementById('askMarker').style.left = pct + '%';
+  document.getElementById('askLbl').textContent = 'Ask ' + lakh(c.ask);
+  document.getElementById('bandLowLbl').textContent = lakh(f.low);
+  document.getElementById('bandHighLbl').textContent = lakh(f.high);
+  document.getElementById('depLine').textContent = '15% yr 1, then 7% / yr · ' + f.age + ' yrs old';
+  document.getElementById('kmLine').textContent = Math.abs(f.excess).toLocaleString('en-IN') + ' km ' + (f.excess >= 0 ? 'over' : 'under') + ' expected · ' + (f.kmAdj >= 0 ? '+' : '−') + inr(Math.abs(f.kmAdj)).slice(1);
+  document.getElementById('offerVal').textContent = inr(f.offer);
+  document.getElementById('walkVal').textContent = inr(f.walk);
+  document.getElementById('roomVal').textContent = inr(f.room);
+}
+/* ---- inspection ---- */
+function checkStats(){
+  var done = 0, pass = 0, issues = 0, fixes = 0;
+  CC.ZONES.forEach(function(z, zi){
+    z.items.forEach(function(it, ii){
+      var st = state.checks[z.id + '-' + ii];
+      if(st){ done++; if(st === 'pass') pass++; else { issues++; fixes += it.c; } }
+    });
+  });
+  return {done:done, pass:pass, issues:issues, fixes:fixes, total:28};
+}
+function renderVerdict(){
+  var s = checkStats();
+  var pct = Math.round(s.done / s.total * 100);
+  document.getElementById('ringPct').textContent = pct + '%';
+  document.getElementById('ringArc').style.strokeDashoffset = (326.7 * (1 - s.done / s.total)).toFixed(1);
+  document.getElementById('ringArc').style.stroke = s.issues >= 4 ? '#b3372a' : (s.issues >= 2 ? '#e8a33d' : '#3f7a4e');
+  document.getElementById('stChecked').textContent = s.done + ' / ' + s.total;
