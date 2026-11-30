@@ -1,6 +1,7 @@
 # CarCheck — Buy a Used Car Without Getting Burned
 
 Live: https://abhiramunni.github.io/carcheck/
+Verified live on 30 November 2026 at 10:20 IST: the intro hides on its own, the hero headline "That 'perfect' used car has a story." is visible, the verdict card shows "Worth a closer look" and 12 / 28 checks, the price card shows a ₹4,12,000 guide value, and both photos render.
 
 That "perfect" used car has a story. CarCheck helps you read it before you pay: a 28-point walkaround inspection, an honest fair-price finder, a paper-trail check, a test-drive list, and a negotiation plan — all saved on your device, no signup, no backend.
 
@@ -11,7 +12,7 @@ That "perfect" used car has a story. CarCheck helps you read it before you pay: 
 - **The paper trail (Step 3)** — RC, insurance + NCB, PUC, hypothecation removal, service history and challans on Parivahan, each with a plain-words why. Plus six red flags with their tells (odometer mismatch, fresh paint under the bonnet, recent duplicate RC…).
 - **The test drive (Step 4)** — Ten checks to run in ten minutes: cold start, clutch, gearbox, brakes, steering at 80, rattles, AC at a signal.
 - **What the car really costs** — Asking price + RC transfer + first-year insurance + flagged fixes = the real day-one total.
-- **Guides** — Six plain-language guides: depreciation, RC transfer in 30 days, insurance in 14 days, challans, the ₹1 coin / magnet / torch tricks, and spotting a flood car.
+- **Guides** — Six plain-language guides: depreciation, RC transfer in 30 days, insurance in 14 days, challans, the ₹1 coin / magnet / torch trick, and spotting a flood car.
 - **Your file** — Copy a summary to take to the seller, remove the sample car, or erase everything. A 3-step tour runs on first visit.
 
 ## The sample car (seeded, removable)
