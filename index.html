@@ -201,3 +201,51 @@ footer{padding:34px 0 44px;color:var(--mut);font-size:13px;text-align:center}
 <header class="top">
   <div class="wrap">
     <div class="logo-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff8ec" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V17h-11v1.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V13z"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></div>
+    <div class="brand">CarCheck<small>USED-CAR BUYER'S DESK</small></div>
+    <nav>
+      <a href="#walk">Inspect</a><a href="#price">Price</a><a href="#papers">Papers</a><a href="#drive">Test drive</a><a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="carcheck-hero.webp" alt="A buyer inspecting a used hatchback's front tyre with a torch at golden hour" fetchpriority="high">
+  <div class="shade"></div>
+  <div class="copy"><div class="wrap">
+    <div class="eyebrow" style="color:#f6c453">The buyer's clipboard</div>
+    <h1>That "perfect" used car has a story. Read it before you pay.</h1>
+    <p>Walk around it, price it honestly, check the papers, then negotiate from a number — not a feeling. Everything saves on your phone.</p>
+    <div class="chips"><span class="pill">28-point inspection</span><span class="pill">Fair-price finder</span><span class="pill">Paper trail check</span><span class="pill">No signup</span></div>
+  </div></div>
+</section>
+
+<div class="wrap">
+  <div class="card verdict-card" id="verdictCard">
+    <div class="ring">
+      <svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="52" fill="none" stroke="#f3e8d3" stroke-width="9"/><circle id="ringArc" cx="59" cy="59" r="52" fill="none" stroke="#b4762a" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+      <div class="num"><b id="ringPct">0%</b><span>INSPECTED</span></div>
+    </div>
+    <div>
+      <div class="eyebrow">Your verdict so far</div>
+      <h3 id="verdictTitle">Start the walkaround</h3>
+      <p class="why" id="verdictWhy">Tap a zone on the car below — or open any checklist — and mark each check pass or issue. The verdict updates as you go.</p>
+      <div class="stat-row">
+        <div><b id="stChecked">0 / 28</b><span>checks done</span></div>
+        <div><b id="stIssues">0 issues</b><span>flagged</span></div>
+        <div><b id="stFixes">₹0</b><span>fix estimate</span></div>
+        <div><b id="stCar">Swift VXi 2019</b><span>car on file</span></div>
+      </div>
+    </div>
+    <button class="btn bronze" type="button" onclick="goTo('walk')">Start inspecting</button>
+  </div>
+</div>
+<section class="sec" id="walk">
+  <div class="wrap">
+    <div class="eyebrow">Step 1 · The walkaround</div>
+    <h2>Tap the car. Check every zone.</h2>
+    <p class="lede">A 28-point inspection, split into six zones. Tap a dot on the car — or a zone card — to open its checklist. Mark each check <b>pass</b> or <b>issue</b>; issues carry a rough fix cost so you know what the car really costs.</p>
+    <div class="walk" style="margin-top:20px">
+      <div class="card" style="padding:18px">
+        <svg class="car-svg" viewBox="0 0 640 260" role="img" aria-label="Side view of a hatchback with six inspection zones">
+          <rect x="30" y="205" width="580" height="8" rx="4" fill="#e5d5b8"/>
+          <!-- body -->
