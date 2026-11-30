@@ -589,3 +589,42 @@ function renderVerdict(){
   document.getElementById('ringArc').style.strokeDashoffset = (326.7 * (1 - s.done / s.total)).toFixed(1);
   document.getElementById('ringArc').style.stroke = s.issues >= 4 ? '#b3372a' : (s.issues >= 2 ? '#e8a33d' : '#3f7a4e');
   document.getElementById('stChecked').textContent = s.done + ' / ' + s.total;
+  document.getElementById('stIssues').textContent = s.issues + (s.issues === 1 ? ' issue' : ' issues');
+  document.getElementById('stFixes').textContent = inr(s.fixes);
+  var t = document.getElementById('verdictTitle'), w = document.getElementById('verdictWhy');
+  if(s.done === 0){ t.textContent = 'Start the walkaround'; w.textContent = 'Tap a zone on the car below — or open any checklist — and mark each check pass or issue. The verdict updates as you go.'; }
+  else if(s.pass / s.done >= 0.9 && s.issues === 0){ t.textContent = 'Looks solid — keep going'; w.textContent = s.pass + ' of ' + s.done + ' checks pass with no issues flagged. Finish the rest, then check the papers before you talk money.'; }
+  else if(s.pass / s.done >= 0.7){ t.textContent = 'Worth a closer look'; w.textContent = s.pass + ' of ' + s.done + ' checks pass, ' + s.issues + ' issue' + (s.issues === 1 ? '' : 's') + ' flagged (' + inr(s.fixes) + ' in fixes). Price those fixes into your offer — or get a mechanic’s opinion.'; }
+  else { t.textContent = 'Walk away, or get a mechanic'; w.textContent = 'Only ' + s.pass + ' of ' + s.done + ' checks pass and ' + s.issues + ' issues are flagged. Do not let a low price talk you into this one.'; }
+}
+function renderZones(){
+  var el = document.getElementById('zoneList');
+  el.innerHTML = CC.ZONES.map(function(z){
+    var done = 0, iss = 0;
+    z.items.forEach(function(it, ii){ var st = state.checks[z.id + '-' + ii]; if(st){ done++; if(st === 'issue') iss++; } });
+    var pct = Math.round(done / z.items.length * 100);
+    return '<div class="card zone' + (z.id === openZoneId ? ' on' : '') + '" data-zone="' + z.id + '" onclick="openZone(\'' + z.id + '\')">' +
+      '<div class="zh"><b>' + z.n + '. ' + esc(z.name) + '</b><span class="cnt">' + done + '/' + z.items.length + (iss ? ' · ' + iss + ' issue' + (iss > 1 ? 's' : '') : '') + '</span></div>' +
+      '<div class="bar"><i class="' + (iss && done === z.items.length ? 'all-issues' : '') + '" style="width:' + pct + '%"></i></div>' +
+      '<p class="small mut" style="margin-top:7px">' + esc(z.tip) + '</p></div>';
+  }).join('');
+  document.querySelectorAll('.hot').forEach(function(h){
+    h.classList.toggle('on', h.dataset.zone === openZoneId);
+  });
+}
+var openZoneId = null;
+function openZone(id){
+  openZoneId = id;
+  var z = CC.ZONES.find(function(x){ return x.id === id; });
+  document.getElementById('sheetKicker').textContent = 'Zone ' + z.n + ' of 6 · ' + z.items.length + ' checks';
+  document.getElementById('sheetTitle').textContent = z.name;
+  document.getElementById('sheetSub').textContent = z.tip;
+  renderSheet();
+  document.getElementById('sheet').classList.add('open');
+  document.querySelectorAll('.zone').forEach(function(el){ el.classList.toggle('on', el.dataset.zone === id); });
+  document.querySelectorAll('.hot').forEach(function(h){ h.classList.toggle('on', h.dataset.zone === id); });
+}
+function renderSheet(){
+  var z = CC.ZONES.find(function(x){ return x.id === openZoneId; });
+  document.getElementById('sheetBody').innerHTML = z.items.map(function(it, ii){
+    var st = state.checks[z.id + '-' + ii] || '';
