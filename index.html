@@ -162,3 +162,42 @@ header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;paddi
 @media(max-width:560px){.guides{grid-template-columns:1fr}}
 .guide{padding:18px}
 .guide b{font-size:16px;display:block;margin-top:8px}
+.guide p{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.guide .n{font-family:Fraunces,serif;font-size:26px;font-weight:900;color:var(--bronze)}
+/* ---- photo band ---- */
+.band-photo{border-radius:24px;overflow:hidden;position:relative;margin-top:34px}
+.band-photo img{width:100%;height:300px;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+.band-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(180deg,transparent,rgba(36,24,18,.85));color:#fdf6e9}
+.band-photo .cap h3{font-size:26px;font-weight:900}
+.band-photo .cap p{color:#f3ddba;font-size:14.5px;max-width:560px}
+/* ---- settings / footer ---- */
+.settings{padding:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer{padding:34px 0 44px;color:var(--mut);font-size:13px;text-align:center}
+/* ---- coach ---- */
+#coach{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;background:rgba(36,24,18,.6);backdrop-filter:blur(3px)}
+#coach.open{display:flex}
+#coach .box{background:var(--paper);border-radius:22px;max-width:420px;width:calc(100% - 40px);padding:28px;text-align:center;animation:up .3s ease both}
+#coach h3{font-size:24px;font-weight:900;margin:6px 0 8px}
+#coach p{color:var(--ink2);font-size:15px}
+#coach .dots{display:flex;gap:6px;justify-content:center;margin:16px 0}
+#coach .dots i{width:8px;height:8px;border-radius:99px;background:var(--line)}
+#coach .dots i.on{background:var(--bronze);width:22px}
+#coach .row{display:flex;gap:10px;justify-content:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fdf6e9;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:180;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="CarCheck intro">
+  <div class="logo"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff8ec" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V17h-11v1.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V13z"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><path d="M9.5 13l1.2-3h2.6l1.2 3"/></svg></div>
+  <h1>CarCheck</h1>
+  <div class="tag">Buy a used car without getting burned.</div>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="skipIntro" type="button">Skip intro</button>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff8ec" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><path d="M3 13h18v4.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V17h-11v1.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V13z"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg></div>
