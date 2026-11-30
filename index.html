@@ -461,3 +461,35 @@ CC.ZONES = [
    {t:'Mirrors are intact and adjusters work', h:'A cracked mirror is a small bill and a big blind spot.', c:1500}]}
 ];
 CC.DOCS = [
+ {id:'rc', t:'RC — original, owner name matches the seller', h:'Ask for the original smart-card RC, not a photocopy. The name on it must be the person you are paying.'},
+ {id:'insurance', t:'Insurance — valid, with NCB transfer', h:'Check the policy dates and ask for the no-claim bonus certificate. It transfers to you.'},
+ {id:'puc', t:'PUC — pollution certificate valid', h:'A lapsed PUC is a ₹10,000 fine waiting to happen — and a blocked RC transfer.'},
+ {id:'hypo', t:'Hypothecation removed (if it was on loan)', h:'If the RC says hypothecated to a bank, get the NOC and the removal done before you pay.'},
+ {id:'service', t:'Service history book / records', h:'Stamps every 10,000 km tell the real story. Gaps mean the odometer is a guess.'},
+ {id:'challan', t:'Challans clear on Parivahan', h:'Search the number plate on parivahan.gov.in — unpaid fines follow the car, not the seller.'}
+];
+CC.FLAGS = [
+ {t:'Odometer vs service history mismatch', s:'Last service stamp says 92,000 km. The dial says 61,000.'},
+ {t:'Brand-new tyres, worn pedals', s:'Fresh rubber on a car whose pedals and steering wheel are shiny with wear.'},
+ {t:'Fresh paint under the bonnet or underbody', s:'New black coating sprayed over rust and old accident damage.'},
+ {t:'Seller rushes you, or refuses a mechanic', s:'"Someone else is coming at 6" is pressure, not demand.'},
+ {t:'Price far below every similar listing', s:'A ₹1 lakh discount is usually a ₹2 lakh problem.'},
+ {t:'RC is a recent "duplicate"', s:'A duplicate RC issued weeks ago can hide a loan, a theft, or a second owner.'}
+];
+CC.DRIVE = [
+ 'Starts first turn, cold, with no smoke',
+ 'Idles smooth — no shaking or hunting',
+ 'Clutch bites cleanly, no slip in 3rd gear',
+ 'Gearbox: every gear slots without a crunch',
+ 'Brakes straight, no pull, no squeal',
+ 'Steering: straight line, no vibration at 80',
+ 'No rattles over a bad patch of road',
+ 'AC stays cold at a traffic signal',
+ 'Reverse camera or sensors work',
+ 'No warning lights after 10 minutes'
+];
+CC.GUIDES = [
+ {t:'How depreciation really works', p:'Cars lose the most in year one — about 15% — then roughly 7% a year. Low kilometres slow the fall; high kilometres speed it up. That is the whole formula behind the price detective above.'},
+ {t:'Transfer the RC in 30 days', p:'Forms 29 and 30, signed by buyer and seller, go to the RTO with the original RC, insurance and PUC. Fee is roughly ₹300–₹500 plus agent charges. Until it is in your name, every challan is still yours to argue about.'},
+ {t:'Move the insurance within 14 days', p:'Tell the insurer the day you buy. The third-party part transfers by law; the own-damage part needs the NCB certificate from the seller. Driving uninsured is a ₹2,000 fine — and a much bigger risk.'},
+ {t:'Check challans before you pay', p:'Search the number plate on parivahan.gov.in. Unpaid challans stay with the vehicle, and the RTO will not transfer the RC until they are cleared.'},
