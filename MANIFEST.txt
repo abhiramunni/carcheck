@@ -1,0 +1,13 @@
+CarCheck — MANIFEST
+Built: 2026-11-30 (morning run)
+QA: 74/74 headless jsdom assertions, node --check OK, zero uncaught JS errors
+
+index-publish.html: 56287 bytes, sha256 7a3fb23e15d717374751ebec9a3596a6dc9f35f4f2b1a3840799fad9c1526e14
+README.md: 3653 bytes, sha256 5fa28d55c4e9efc2b8f28dbd0bf9a3426c6681a8e559ca81b4a83a5553755ec5
+qa-test.js: 10856 bytes, sha256 ac06afc7f18ede7648189112910f7cc9e6bd43ee0276c1bce75ec57d92f1c8e9
+LICENSE: 1069 bytes, sha256 d04771b8c22a73a2edf46be2436f272fbfaa1ae8fa17d5146de290342e8982c8
+carcheck-hero.webp: 530392 bytes, sha256 d54574dc440756cc9232db9f6ba383ed25afa9bae9acde728eade4de1dc5c076
+carcheck-flatlay.webp: 564550 bytes, sha256 fad5d9158497e6f3f79fbc4e43cd4179b913d10e7283fca081ab456b4bcff996
+pubchunks: 18 parts, reassembly byte-identical to index-publish.html
+index-publish.html: 784 lines, starts <!DOCTYPE html>, ends </html>
+esc() regex: replace(/[&<>"]/g exactly once, no corrupted variant
