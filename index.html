@@ -42,3 +42,33 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-co
 label.fl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink2);margin:0 0 5px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.sec h2{font-size:25px}}
+/* ---- intro ---- */
+#intro{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#241812,#3a2413 55%,#6b3f14);color:#fdf6e9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;transition:opacity .6s,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .logo{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6c453,#b4762a 60%,#7c4d12);display:flex;align-items:center;justify-content:center;animation:spinIn 1s cubic-bezier(.2,.9,.3,1.2) both;box-shadow:0 0 0 8px rgba(246,196,83,.18),0 18px 40px rgba(0,0,0,.4)}
+@keyframes spinIn{from{transform:scale(.4) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#intro h1{font-size:44px;font-weight:900;margin-top:22px;opacity:0;animation:rise .7s .35s forwards}
+#intro .tag{opacity:0;animation:rise .7s .6s forwards;color:#f3d9a4;font-size:16px;margin-top:8px}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+#intro .bar{width:220px;height:4px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:30px;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6c453,#e8a33d);animation:fill 3.4s .3s forwards}
+@keyframes fill{to{width:100%}}
+#intro .skip{margin-top:26px;background:transparent;border:1.5px solid rgba(253,246,233,.5);color:#fdf6e9;border-radius:999px;padding:9px 20px;font-weight:700;opacity:0;animation:rise .7s .9s forwards}
+/* ---- header ---- */
+header.top{position:sticky;top:0;z-index:50;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo-badge{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#e8a33d,#b4762a);display:flex;align-items:center;justify-content:center;flex:none}
+.brand{font-family:Fraunces,serif;font-weight:900;font-size:22px}
+.brand small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.24em;color:var(--bronze);font-weight:800}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:999px}
+.top nav a:hover{background:var(--paper2);color:var(--ink)}
+/* ---- hero ---- */
+.hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden}
+.hero img{width:100%;height:480px;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateY(-8px)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,24,18,.05) 40%,rgba(36,24,18,.82))}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:34px 0 30px;color:#fdf6e9}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.02;font-weight:900;max-width:640px}
+.hero p{margin-top:10px;color:#f3ddba;max-width:560px;font-size:16px}
