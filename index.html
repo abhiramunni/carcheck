@@ -730,3 +730,55 @@ function removeSamples(){
   save(); renderAll(); toast('Sample car removed — enter your own numbers.');
 }
 function eraseAll(){
+  if(!confirm('Erase everything in CarCheck and start over?')) return;
+  try{ localStorage.removeItem(CC.KEY); }catch(e){}
+  state = JSON.parse(JSON.stringify({v:1, samples:true, car:CC.SAMPLE.car, checks:CC.SAMPLE.checks, docs:CC.SAMPLE.docs, drive:CC.SAMPLE.drive}));
+  document.getElementById('inNew').value = state.car.nw; document.getElementById('inYear').value = state.car.year;
+  document.getElementById('inKm').value = state.car.km; document.getElementById('inAsk').value = state.car.ask;
+  save(); renderAll(); toast('Erased. Fresh start.');
+}
+/* ---- coach ---- */
+var COACH = [
+ {t:'Tap the car', x:'Six zones, 28 checks. Tap a dot on the car — or a zone card — and mark each check pass or issue.'},
+ {t:'Price it honestly', x:'Enter the new price, year, kilometres and asking price. The guide value, fair band and opening offer update live.'},
+ {t:'Check the papers', x:'RC, insurance, PUC, hypothecation, service history and challans — then copy the summary to the seller.'}
+];
+var coachStep = 0;
+function openCoach(reset){
+  coachStep = 0; renderCoach();
+  document.getElementById('coach').classList.add('open');
+}
+function renderCoach(){
+  var c = COACH[coachStep];
+  document.getElementById('coachStep').textContent = 'Step ' + (coachStep + 1) + ' of 3';
+  document.getElementById('coachTitle').textContent = c.t;
+  document.getElementById('coachText').textContent = c.x;
+  document.getElementById('coachNext').textContent = coachStep === 2 ? 'Start inspecting' : 'Next';
+  document.querySelectorAll('#coach .dots i').forEach(function(d, i){ d.classList.toggle('on', i === coachStep); });
+}
+function coachNext(){ if(coachStep < 2){ coachStep++; renderCoach(); } else closeCoach(); }
+function closeCoach(){ document.getElementById('coach').classList.remove('open'); }
+/* ---- intro ---- */
+function hideIntro(){ document.getElementById('intro').classList.add('hide'); }
+function initIntro(){
+  var seen = null; try{ seen = localStorage.getItem('carcheck-seen'); }catch(e){}
+  var intro = document.getElementById('intro');
+  document.getElementById('skipIntro').addEventListener('click', hideIntro);
+  if(seen){ intro.style.transition = 'opacity .3s'; setTimeout(hideIntro, 900); }
+  else { setTimeout(function(){ hideIntro(); try{ localStorage.setItem('carcheck-seen', '1'); }catch(e){} }, 3800); }
+}
+/* ---- boot ---- */
+function renderAll(){
+  renderCarName(); renderPrice(); renderZones(); renderVerdict(); renderDocs(); renderFlags(); renderDrive(); renderGuides(); renderTotal();
+}
+document.querySelectorAll('.hot').forEach(function(h){ h.addEventListener('click', function(){ openZone(h.dataset.zone); }); });
+['inNew','inYear','inKm','inAsk'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', recalcPrice);
+});
+var firstVisit = true; try{ firstVisit = !localStorage.getItem('carcheck-seen'); }catch(e){}
+renderAll();
+initIntro();
+if(firstVisit){ setTimeout(function(){ openCoach(true); }, 4100); }
+</script>
+</body>
+</html>
