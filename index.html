@@ -493,3 +493,51 @@ CC.GUIDES = [
  {t:'Transfer the RC in 30 days', p:'Forms 29 and 30, signed by buyer and seller, go to the RTO with the original RC, insurance and PUC. Fee is roughly ₹300–₹500 plus agent charges. Until it is in your name, every challan is still yours to argue about.'},
  {t:'Move the insurance within 14 days', p:'Tell the insurer the day you buy. The third-party part transfers by law; the own-damage part needs the NCB certificate from the seller. Driving uninsured is a ₹2,000 fine — and a much bigger risk.'},
  {t:'Check challans before you pay', p:'Search the number plate on parivahan.gov.in. Unpaid challans stay with the vehicle, and the RTO will not transfer the RC until they are cleared.'},
+ {t:'The ₹1 coin, the magnet, the torch', p:'Coin in the tread: if you can see the edge, the tyre is done. Magnet on a panel: if it will not stick, there is filler underneath. Torch under the car: rust and leaks hide in the dark.'},
+ {t:'Flood cars: the smell test', p:'Lift the carpets and sniff. Silt under the seats, rust on seat rails, and a musty smell that air freshener cannot hide — a flood car will eat your wallet in electronics for years.'}
+];
+CC.SAMPLE = {
+ car:{name:'Maruti Swift VXi 2019', fuel:'Petrol', nw:749000, year:2019, km:84300, ask:485000},
+ checks:{'body-0':'pass','body-2':'pass','tyres-0':'issue','tyres-1':'pass','engine-0':'pass','engine-1':'pass','interior-0':'pass','interior-2':'pass','interior-1':'issue','under-0':'pass','under-3':'pass','lights-0':'pass'},
+ docs:{rc:'done', insurance:'done', puc:'flag', hypo:'todo', service:'todo', challan:'todo'},
+ drive:{}
+};
+function load(){
+  try{ var s = JSON.parse(localStorage.getItem(CC.KEY)); if(s && s.v===1) return s; }catch(e){}
+  return JSON.parse(JSON.stringify({v:1, samples:true, car:CC.SAMPLE.car, checks:CC.SAMPLE.checks, docs:CC.SAMPLE.docs, drive:CC.SAMPLE.drive}));
+}
+var state = load();
+function save(){ try{ localStorage.setItem(CC.KEY, JSON.stringify(state)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function inr(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function lakh(n){ return '₹' + (n/100000).toFixed(2).replace(/\.00$/,'') + 'L'; }
+function r1000(n){ return Math.round(n/1000)*1000; }
+function goTo(id){ var el = document.getElementById(id); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }
+function toast(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+
+/* ---- price detective ---- */
+function fairCalc(){
+  var c = state.car, age = Math.max(0, CC.YEAR() - c.year);
+  var factor = age === 0 ? 1 : 0.85 * Math.pow(0.93, age - 1);
+  var expected = age * 12000;
+  var excess = c.km - expected;
+  var kmAdj = excess >= 0 ? -excess * 0.5 : -excess * 0.25; /* fewer km adds a little */
+  var fair = r1000(c.nw * factor + kmAdj);
+  var low = r1000(fair * 0.93), high = r1000(fair * 1.07);
+  return {age:age, factor:factor, expected:expected, excess:excess, kmAdj:kmAdj, fair:fair, low:low, high:high,
+    offer:r1000(fair * 0.92), walk:high, room:c.ask - r1000(fair * 0.92)};
+}
+function recalcPrice(){
+  var c = state.car;
+  c.nw = +document.getElementById('inNew').value || c.nw;
+  c.year = +document.getElementById('inYear').value || c.year;
+  c.km = +document.getElementById('inKm').value || 0;
+  c.ask = +document.getElementById('inAsk').value || 0;
+  save(); renderPrice(); renderTotal();
+}
+function resetCar(){
+  state.car = JSON.parse(JSON.stringify(CC.SAMPLE.car));
+  document.getElementById('inNew').value = state.car.nw;
+  document.getElementById('inYear').value = state.car.year;
+  document.getElementById('inKm').value = state.car.km;
+  document.getElementById('inAsk').value = state.car.ask;
