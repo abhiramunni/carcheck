@@ -285,3 +285,40 @@ footer{padding:34px 0 44px;color:var(--mut);font-size:13px;text-align:center}
     </div>
     <div id="sheetBody" style="margin-top:10px"></div>
     <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn bronze" style="flex:1;justify-content:center" type="button" onclick="markZoneAll('pass')">Mark all pass</button>
+      <button class="btn ghost" style="flex:1;justify-content:center" type="button" onclick="closeSheet()">Done</button>
+    </div>
+  </div>
+</div>
+<section class="sec" id="price">
+  <div class="wrap">
+    <div class="eyebrow">Step 2 · The price detective</div>
+    <h2>Is the asking price honest?</h2>
+    <p class="lede">A guide value from a transparent formula — 15% off in year one, then 7% a year, adjusted for kilometres. It is a starting point for negotiation, not a market quote. Always cross-check two or three real listings.</p>
+    <div class="price-grid" style="margin-top:20px">
+      <div class="card band">
+        <div class="eyebrow">The car on file</div>
+        <h3 style="font-size:22px;font-weight:900;margin-top:4px" id="carName">Maruti Swift VXi 2019 · Petrol</h3>
+        <p class="small mut">Edit the numbers — the verdict, the band and the negotiation figures all update live.</p>
+        <div class="grid2" style="margin-top:14px">
+          <div><label class="fl" for="inNew">New price when launched (₹)</label><input type="number" id="inNew" value="749000" min="50000" step="1000"></div>
+          <div><label class="fl" for="inYear">Model year</label><input type="number" id="inYear" value="2019" min="1995" max="2026"></div>
+          <div><label class="fl" for="inKm">Kilometres on the odometer</label><input type="number" id="inKm" value="84300" min="0" step="100"></div>
+          <div><label class="fl" for="inAsk">Asking price (₹)</label><input type="number" id="inAsk" value="485000" min="0" step="1000"></div>
+        </div>
+        <div style="margin-top:14px"><button class="btn" type="button" onclick="recalcPrice()">Recalculate</button>
+        <button class="btn ghost" type="button" onclick="resetCar()">Reset to sample car</button></div>
+      </div>
+      <div class="card band">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="eyebrow">Guide value</div><span class="pill warn" id="pricePill">Overpriced</span></div>
+        <div class="big" id="fairVal" style="margin-top:8px">₹4,12,000</div>
+        <p class="small mut" id="fairNote">Fair band ₹3,83,000 – ₹4,41,000 · asking ₹4,85,000 is ₹44,000 above the top of the band.</p>
+        <div class="bandbar" id="bandBar">
+          <span class="mk" id="askMarker" style="left:82%"><span id="askLbl">Ask ₹4.85L</span></span>
+          <span class="zone-l" style="left:0" id="bandLowLbl">₹3.83L</span>
+          <span class="zone-l" style="right:0" id="bandHighLbl">₹4.41L</span>
+        </div>
+        <div class="kv"><span>Depreciation used</span><b id="depLine">15% yr 1, then 7% / yr · 7 yrs old</b></div>
+        <div class="kv"><span>Kilometre adjustment</span><b id="kmLine">300 km over expected · −₹150</b></div>
+        <div class="kv"><span>Opening offer (fair × 0.92)</span><b id="offerVal">₹3,79,000</b></div>
+        <div class="kv"><span>Walk-away ceiling</span><b id="walkVal">₹4,41,000</b></div>
