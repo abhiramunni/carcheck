@@ -381,3 +381,52 @@ footer{padding:34px 0 44px;color:var(--mut);font-size:13px;text-align:center}
 <section class="sec">
   <div class="wrap">
     <div class="card settings">
+      <div style="flex:1;min-width:220px"><b style="font-size:17px">Your file</b><p class="small mut">Everything is stored only on this device. Copy a summary to take to the seller — or wipe it and start over.</p></div>
+      <button class="btn" type="button" onclick="copySummary()">Copy summary</button>
+      <button class="btn ghost" type="button" onclick="removeSamples()">Remove sample car</button>
+      <button class="btn ghost" type="button" onclick="eraseAll()">Erase everything</button>
+      <button class="btn ghost" type="button" onclick="openCoach(true)">Replay tour</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">CarCheck</b> · Guide values are indicative estimates from a simple depreciation formula — always cross-check real listings and get an independent mechanic's opinion. Not investment or legal advice.</p>
+    <p style="margin-top:6px">Built for buyers, not sellers. Your data never leaves this device.</p>
+  </div>
+</footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="box">
+    <div class="eyebrow" id="coachStep">Step 1 of 3</div>
+    <h3 id="coachTitle">Tap the car</h3>
+    <p id="coachText">Six zones, 28 checks. Tap a dot on the car — or a zone card — and mark each check pass or issue.</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div class="row">
+      <button class="btn ghost sm" type="button" onclick="closeCoach()">Skip tour</button>
+      <button class="btn bronze sm" type="button" id="coachNext" onclick="coachNext()">Next</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* CarCheck — all state lives in localStorage, nothing leaves the device. */
+var CC = window.CarCheck = {};
+CC.NOW = null; /* QA override, e.g. '2026-11-30' */
+CC.KEY = 'carcheck-v1';
+CC.YEAR = function(){ return CC.NOW ? new Date(CC.NOW + 'T12:00:00').getFullYear() : new Date().getFullYear(); };
+
+CC.ZONES = [
+ {id:'body', n:1, name:'Body & paint', tip:'Accident repair hides in the shut lines and the paint.',
+  items:[
+   {t:'Panel gaps are even all round', h:'Run a finger along the door, bonnet and boot shut lines — a wide gap on one side means a panel was replaced.', c:0},
+   {t:'Doors, bonnet and boot open and close cleanly', h:'A door that needs a slam has a bent hinge or a shifted frame.', c:0},
+   {t:'Paint shade matches on every panel', h:'Look along the side in daylight. A repainted panel shines a little differently.', c:0},
+   {t:'No filler under the paint', h:'A fridge magnet sticks to steel, not to body filler. Try it on every panel.', c:0},
+   {t:'No rust at arches, sills and door bottoms', h:'Press the metal — soft spots mean rust eating from inside.', c:6000},
+   {t:'No overspray on rubbers or trims', h:'Paint mist on window rubbers is the signature of a respray.', c:0}]},
+ {id:'tyres', n:2, name:'Tyres & wheels', tip:'Tyres are the first bill after you buy. Price them in.',
+  items:[
+   {t:'Tread depth passes the ₹1 coin test', h:'Push a ₹1 coin into the tread. If you can see the coin edge, the tyre is done.', c:8000},
