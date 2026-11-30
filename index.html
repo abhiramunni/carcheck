@@ -673,3 +673,60 @@ function setDoc(sel){ state.docs[sel.dataset.doc] = sel.value; save(); renderDoc
 function renderFlags(){
   document.getElementById('flagList').innerHTML = CC.FLAGS.map(function(f){
     return '<div class="card flag"><b>' + esc(f.t) + '</b><p class="sign">The tell: ' + esc(f.s) + '</p></div>';
+  }).join('');
+}
+function renderDrive(){
+  document.getElementById('driveList').innerHTML = CC.DRIVE.map(function(t, i){
+    var st = state.drive['d' + i] || '';
+    var mark = st === 'pass' ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>' : (st === 'issue' ? '!' : '');
+    return '<div class="check ' + st + '" onclick="cycleDrive(' + i + ')"><span class="box">' + mark + '</span><div><b>' + esc(t) + '</b><p class="how">Tap: unchecked → pass → issue → unchecked</p></div></div>';
+  }).join('');
+}
+function cycleDrive(i){
+  var k = 'd' + i, cur = state.drive[k];
+  if(!cur) state.drive[k] = 'pass';
+  else if(cur === 'pass') state.drive[k] = 'issue';
+  else delete state.drive[k];
+  save(); renderDrive();
+}
+function renderGuides(){
+  document.getElementById('guideGrid').innerHTML = CC.GUIDES.map(function(g, i){
+    return '<div class="card guide"><span class="n">' + (i + 1) + '</span><b>' + esc(g.t) + '</b><p>' + esc(g.p) + '</p></div>';
+  }).join('');
+}
+/* ---- totals ---- */
+function renderTotal(){
+  var s = checkStats();
+  document.getElementById('totAsk').textContent = inr(state.car.ask);
+  document.getElementById('totFix').textContent = inr(s.fixes);
+  document.getElementById('totAll').textContent = inr(state.car.ask + 4000 + 12500 + s.fixes);
+}
+/* ---- summary / settings ---- */
+function copySummary(){
+  var s = checkStats(), f = fairCalc();
+  var docsDone = Object.values(state.docs).filter(function(v){ return v === 'done'; }).length;
+  var lines = ['CarCheck — ' + state.car.name + ' ' + state.car.fuel,
+    'Asking ' + inr(state.car.ask) + ' · guide value ' + inr(f.fair) + ' (band ' + inr(f.low) + '–' + inr(f.high) + ')',
+    'Opening offer ' + inr(f.offer) + ' · walk-away ceiling ' + inr(f.walk),
+    'Inspection: ' + s.done + '/' + s.total + ' checks · ' + s.pass + ' pass · ' + s.issues + ' issues · fixes ' + inr(s.fixes),
+    'Papers: ' + docsDone + '/' + CC.DOCS.length + ' checked',
+    'Real cost on day one: ' + inr(state.car.ask + 4000 + 12500 + s.fixes)];
+  var txt = lines.join('\n');
+  function done(){ toast('Summary copied.'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); }); }
+  else { fallbackCopy(txt); done(); }
+}
+function fallbackCopy(txt){
+  var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+}
+function removeSamples(){
+  if(!state.samples){ toast('Sample car already removed.'); return; }
+  state.samples = false;
+  state.checks = {}; state.docs = {}; state.drive = {};
+  state.car = {name:'Your next car', fuel:'', nw:0, year:CC.YEAR(), km:0, ask:0};
+  document.getElementById('inNew').value = ''; document.getElementById('inYear').value = CC.YEAR();
+  document.getElementById('inKm').value = ''; document.getElementById('inAsk').value = '';
+  save(); renderAll(); toast('Sample car removed — enter your own numbers.');
+}
+function eraseAll(){
