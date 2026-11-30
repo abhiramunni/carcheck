@@ -430,3 +430,34 @@ CC.ZONES = [
  {id:'tyres', n:2, name:'Tyres & wheels', tip:'Tyres are the first bill after you buy. Price them in.',
   items:[
    {t:'Tread depth passes the ₹1 coin test', h:'Push a ₹1 coin into the tread. If you can see the coin edge, the tyre is done.', c:8000},
+   {t:'All four tyres are the same brand and size', h:'Mixed tyres mean the seller replaced whatever was cheapest, whenever it failed.', c:0},
+   {t:'Tyre age is under 5 years (DOT week/year)', h:'The DOT code on the sidewall ends in the week and year it was made — 2319 means week 23, 2019.', c:0},
+   {t:'Spare, jack and wheel spanner are present', h:'Open the boot and look. A missing spare is a ₹1,500 surprise on a dark road.', c:1500}]},
+ {id:'engine', n:3, name:'Engine bay', tip:'Check it cold. A warm engine hides smoke and hard starts.',
+  items:[
+   {t:'Cold start: no blue or white smoke', h:'Blue smoke burns oil, white smoke burns coolant. Both are expensive.', c:0},
+   {t:'Oil cap: no milky residue', h:'Mayonnaise under the cap means coolant is mixing with oil — walk away.', c:0},
+   {t:'Coolant is green or pink, not brown', h:'Brown coolant means rust inside the cooling system.', c:2500},
+   {t:'Belts and hoses have no cracks', h:'Squeeze the hoses. A cracked belt can snap and strand you.', c:3500},
+   {t:'No oil drips under the car', h:'Look at the ground where it was parked, then under the engine with a torch.', c:5000}]},
+ {id:'interior', n:4, name:'Interior & electronics', tip:'Every dead switch is a bill. Test them all.',
+  items:[
+   {t:'Every switch works: windows, locks, mirrors', h:'Run every window up and down, lock and unlock twice.', c:2000},
+   {t:'AC cools properly within 2 minutes', h:'Weak AC is usually a gas refill — or a compressor on its way out.', c:2500},
+   {t:'Odometer matches the service history', h:'Compare the dial with the last service stamp. A big gap is tampering.', c:0},
+   {t:'Seatbelts retract and lock when tugged', h:'A belt that will not retract is a failed safety check.', c:3000},
+   {t:'Airbag light goes off after starting', h:'A light that stays on means the airbag system has a fault.', c:0}]},
+ {id:'under', n:5, name:'Underbody', tip:'Get on your knees with a torch. This is where rust lives.',
+  items:[
+   {t:'No rust on the floor or chassis rails', h:'Tap the floor pan with your knuckles — a dull thud can mean rust.', c:0},
+   {t:'Exhaust: no black smoke, no rattle', h:'Black smoke is unburnt fuel; a rattle is a loose heat shield or a dying silencer.', c:4000},
+   {t:'Suspension: the car settles after one bounce', h:'Push a corner down hard. If it bounces twice, the shock absorbers are worn.', c:6000},
+   {t:'No fluid puddles where it was parked', h:'Red is gearbox oil, green is coolant, black is engine oil. All of them cost money.', c:0}]},
+ {id:'lights', n:6, name:'Lights & glass', tip:'Cheap to fix, easy to miss, and the first thing a cop checks.',
+  items:[
+   {t:'Headlights, tail lights and indicators all work', h:'Switch everything on and walk around the car once.', c:1200},
+   {t:'Windshield has no chips or cracks', h:'A chip in the driver’s eyeline will fail the fitness test.', c:4500},
+   {t:'Wipers clear the glass in one pass', h:'Streaks mean new blades — cheap, but a sign of skipped maintenance.', c:800},
+   {t:'Mirrors are intact and adjusters work', h:'A cracked mirror is a small bill and a big blind spot.', c:1500}]}
+];
+CC.DOCS = [
