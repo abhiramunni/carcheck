@@ -628,3 +628,48 @@ function renderSheet(){
   var z = CC.ZONES.find(function(x){ return x.id === openZoneId; });
   document.getElementById('sheetBody').innerHTML = z.items.map(function(it, ii){
     var st = state.checks[z.id + '-' + ii] || '';
+    var mark = st === 'pass' ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>' : (st === 'issue' ? '!' : '');
+    return '<div class="check ' + st + '" onclick="cycleCheck(\'' + z.id + '\',' + ii + ')">' +
+      '<span class="box">' + mark + '</span><div><b>' + esc(it.t) + '</b><p>' + esc(it.h) + '</p>' +
+      '<p class="how">Tap: unchecked → pass → issue → unchecked</p></div>' +
+      (it.c ? '<span class="cost">' + (st === 'issue' ? 'Fix ≈ ' + inr(it.c) : 'Fix ≈ ' + inr(it.c)) + '</span>' : '') + '</div>';
+  }).join('');
+}
+function cycleCheck(zid, ii){
+  var k = zid + '-' + ii, cur = state.checks[k];
+  if(!cur) state.checks[k] = 'pass';
+  else if(cur === 'pass') state.checks[k] = 'issue';
+  else delete state.checks[k];
+  save(); renderSheet(); renderZones(); renderVerdict(); renderTotal();
+}
+function markZoneAll(st){
+  var z = CC.ZONES.find(function(x){ return x.id === openZoneId; });
+  z.items.forEach(function(it, ii){ state.checks[z.id + '-' + ii] = st; });
+  save(); renderSheet(); renderZones(); renderVerdict(); renderTotal(); toast('All ' + z.items.length + ' checks marked pass.');
+}
+function closeSheet(){
+  document.getElementById('sheet').classList.remove('open');
+  document.querySelectorAll('.zone,.hot').forEach(function(el){ el.classList.remove('on'); });
+}
+
+/* ---- documents ---- */
+function renderDocs(){
+  var el = document.getElementById('docList');
+  el.innerHTML = CC.DOCS.map(function(d){
+    var st = state.docs[d.id] || 'todo';
+    var label = st === 'done' ? 'Checked' : (st === 'flag' ? 'Problem' : 'To check');
+    var cls = st === 'done' ? 'good' : (st === 'flag' ? 'bad' : '');
+    return '<div class="doc"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b4762a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>' +
+      '<div style="flex:1"><b>' + esc(d.t) + '</b><p>' + esc(d.h) + '</p></div>' +
+      '<select data-doc="' + d.id + '" onchange="setDoc(this)" aria-label="' + esc(d.t) + ' status">' +
+      '<option value="todo"' + (st === 'todo' ? ' selected' : '') + '>To check</option>' +
+      '<option value="done"' + (st === 'done' ? ' selected' : '') + '>Checked</option>' +
+      '<option value="flag"' + (st === 'flag' ? ' selected' : '') + '>Problem</option></select></div>';
+  }).join('') +
+  '<p class="small mut" style="padding:6px 4px 12px">' + Object.values(state.docs).filter(function(v){ return v === 'done'; }).length + ' of ' + CC.DOCS.length + ' documents checked · ' + Object.values(state.docs).filter(function(v){ return v === 'flag'; }).length + ' flagged.</p>';
+}
+function setDoc(sel){ state.docs[sel.dataset.doc] = sel.value; save(); renderDocs(); }
+/* ---- red flags / drive / guides ---- */
+function renderFlags(){
+  document.getElementById('flagList').innerHTML = CC.FLAGS.map(function(f){
+    return '<div class="card flag"><b>' + esc(f.t) + '</b><p class="sign">The tell: ' + esc(f.s) + '</p></div>';
