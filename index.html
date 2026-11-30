@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b1d12">
+<meta name="description" content="CarCheck — buy a used car without getting burned. Inspect it, price it, check the papers, then negotiate with confidence.">
+<title>CarCheck — Buy a Used Car Without Getting Burned</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#f3e8d3; --card:#fffdf7; --ink:#2b1d12; --ink2:#5c4632;
+  --mut:#8a7360; --line:#e5d5b8; --bronze:#b4762a; --amber:#e8a33d; --terra:#c05b2e;
+  --green:#3f7a4e; --red:#b3372a; --dark:#241812; --dark2:#33241610;
+  --sh:0 10px 30px rgba(43,29,18,.12); --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.mut{color:var(--mut)} .small{font-size:13px} .b{font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.sec{padding:34px 0 8px}
+.sec h2{font-size:30px;line-height:1.12;font-weight:900}
+.sec p.lede{color:var(--ink2);margin-top:6px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--paper2);color:var(--ink2)}
+.pill.good{background:#e3efe2;color:#2e5c38}.pill.warn{background:#fbeed3;color:#8a5a12}.pill.bad{background:#fbe3df;color:#8f2b20}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;background:var(--ink);color:#fdf6e9;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(43,29,18,.25)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.bronze{background:var(--bronze);color:#fff8ec}
+.btn.sm{padding:8px 14px;font-size:13px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+label.fl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ink2);margin:0 0 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
